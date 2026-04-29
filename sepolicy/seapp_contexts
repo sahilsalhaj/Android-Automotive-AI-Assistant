@@ -1,0 +1,4 @@
+# Copyright (c) 2021 LG Electronics Inc.
+# SPDX-License-Identifier: LicenseRef-LGE-Proprietary
+
+user=_app seinfo=platform name=com.alliance.vhal.ai.test domain=ai_vhal_test_app type=app_data_file levelFrom=all

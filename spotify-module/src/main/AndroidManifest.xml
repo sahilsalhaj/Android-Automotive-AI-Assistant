@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Required permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- For MediaSessionManager.getActiveSessions() — media playback control -->
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" />
+
+    <queries>
+        <!-- Spotify package visibility on Android 11+ -->
+        <package android:name="com.spotify.music" />
+        <package android:name="com.spotify.lite" />
+        <package android:name="com.spotify.music.car" />
+
+        <!-- Spotify App Remote SDK connection -->
+        <intent>
+            <action android:name="com.spotify.music.features.appremote.service.AppRemoteService" />
+        </intent>
+
+        <!-- Spotify Auth SDK -->
+        <intent>
+            <action android:name="com.spotify.music.features.auth.intent.action.AUTHORIZE_APP" />
+        </intent>
+
+        <!-- Spotify URI scheme -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="spotify" />
+        </intent>
+
+        <!-- Spotify web link -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" android:host="open.spotify.com" />
+        </intent>
+
+        <!-- Media search / browse -->
+        <intent>
+            <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+        </intent>
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService" />
+        </intent>
+    </queries>
+
+    <application>
+        <!-- Spotify Auth redirect callback activity -->
+        <activity
+            android:name="com.spotify.sdk.android.auth.LoginActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+
+</manifest>

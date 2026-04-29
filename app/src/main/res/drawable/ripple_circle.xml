@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:oneshot="false">
+    <item android:duration="1000">
+        <shape android:shape="oval">
+            <solid android:color="#007CC2FF" />
+            <size android:width="200dp" android:height="200dp" />
+        </shape>
+    </item>
+    <item android:duration="1000">
+        <shape android:shape="oval">
+            <solid android:color="#207CC2FF" />
+            <size android:width="220dp" android:height="220dp" />
+        </shape>
+    </item>
+    <item android:duration="1000">
+        <shape android:shape="oval">
+            <solid android:color="#407CC2FF" />
+            <size android:width="240dp" android:height="240dp" />
+        </shape>
+    </item>
+</animation-list>
+

@@ -1,0 +1,20 @@
+# Copyright (c) 2021 LG Electronics Inc.
+# SPDX-License-Identifier: LicenseRef-LGE-Proprietary
+
+LOCAL_PATH := $(call my-dir)
+
+include $(CLEAR_VARS)
+
+LOCAL_SRC_FILES := $(call all-java-files-under, java)
+LOCAL_MODULE := com.alliance.car.kitchensink.vhal.property
+LOCAL_MODULE_TAGS := optional
+LOCAL_RESOURCE_DIR := $(LOCAL_PATH)/res
+LOCAL_STATIC_JAVA_LIBRARIES := \
+    android.hardware.automotive.vehicle-V2-java \
+    hwbinder.stubs \
+    android.hidl.base-V1.0-java \
+    android.hidl.manager-V1.0-java \
+    android.hardware.automotive.vehicle.property-V2-java \
+    vendor.alliance.hardware.automotive.vehicle-V2.0-java
+
+include $(BUILD_ALLIANCE_CAR_KITCHEN_SINK_PLUGIN)

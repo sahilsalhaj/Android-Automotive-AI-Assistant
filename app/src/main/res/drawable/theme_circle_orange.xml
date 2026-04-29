@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Palette: CYAN (#00BCD4) — used by themeCircle3 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- SELECTED: full-color + outer glow ring -->
+    <item android:state_selected="true">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="#6000BCD4"/>
+                    <size android:width="48dp" android:height="48dp"/>
+                </shape>
+            </item>
+            <item android:top="3dp" android:bottom="3dp" android:left="3dp" android:right="3dp">
+                <shape android:shape="oval">
+                    <solid android:color="#7CC4EA"/>
+                    <stroke android:width="2dp" android:color="#FFFFFF"/>
+                    <size android:width="48dp" android:height="48dp"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+
+    <!-- UNSELECTED: dimmed, 55% opacity -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#7CC4EA"/>
+            <stroke android:width="1dp" android:color="#66FFFFFF"/>
+            <size android:width="48dp" android:height="48dp"/>
+        </shape>
+    </item>
+
+</selector>

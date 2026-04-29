@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+ * Copyright (c) 2021 LG Electronics Inc.
+ * SPDX-License-Identifier: LicenseRef-LGE-Proprietary
+-->
+
+<resources>
+    <dimen name="overview_icon_size">72dp</dimen>
+    <dimen name="app_text_size">18sp</dimen>
+    <dimen name="app_horizontal_margin">16sp</dimen>
+    <dimen name="app_vertical_margin">16sp</dimen>
+</resources>

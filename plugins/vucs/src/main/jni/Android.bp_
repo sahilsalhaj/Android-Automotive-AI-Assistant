@@ -1,0 +1,18 @@
+// Copyright (c) 2021 LG Electronics Inc.
+// SPDX-License-Identifier: LicenseRef-LGE-Proprietary
+
+cc_library_shared {
+    name: "libvucstestjni",
+    system_ext_specific: true,
+    vendor_available: true,
+    defaults: [
+        "libavucsipc_proxy_defaults",
+    ],
+    srcs: ["*.cpp"],
+    header_libs: ["jni_headers"],
+    shared_libs: [
+        "liblog",
+        "libavucsipc_proxy",
+    ],
+    stl: "libc++_static",
+}

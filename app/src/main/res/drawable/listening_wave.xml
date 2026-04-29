@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="48dp"
+    android:viewportWidth="120"
+    android:viewportHeight="48">
+
+    <!-- Wave visualization bars -->
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M10,14 L14,14 L14,34 L10,34 Z" />
+
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M20,10 L24,10 L24,38 L20,38 Z" />
+
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M30,4 L34,4 L34,44 L30,44 Z" />
+
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M40,8 L44,8 L44,40 L40,40 Z" />
+
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M50,12 L54,12 L54,36 L50,36 Z" />
+
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M60,14 L64,14 L64,34 L60,34 Z" />
+
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M70,10 L74,10 L74,38 L70,38 Z" />
+
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M80,6 L84,6 L84,42 L80,42 Z" />
+
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M90,12 L94,12 L94,36 L90,36 Z" />
+
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M100,16 L104,16 L104,32 L100,32 Z" />
+</vector>
+
+
+

@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:tag="themed_surface"
+    android:background="@drawable/bg_chat_soft_gradient">
+
+
+    <!-- Top Bar - Sarathee Design -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:tag="themed_bar"
+        android:background="@drawable/topbar_gradient"
+        android:elevation="8dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:weightSum="3">
+
+        <!-- Left Section: Logo & Branding -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="start|center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/saratheelogo"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:contentDescription="Sarathee Logo"
+                android:scaleType="fitCenter"
+                android:src="@drawable/app_logo" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/saratheeTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sarathee"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.02" />
+
+                <TextView
+                    android:id="@+id/saratheeSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Smart in-car assistant"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif"
+                    android:layout_marginTop="2dp"
+                    android:alpha="0.6" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Center Section: State Indicator (Idle/Speaking/Thinking) -->
+        <FrameLayout
+            android:id="@+id/stateIndicatorContainer"
+            android:layout_width="150dp"
+            android:layout_height="51dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:layout_gravity="center">
+
+            <!-- Idle State (pulsing dots lottie) -->
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/idleStateImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                app:lottie_fileName="lottie_idle.json"
+                app:lottie_loop="true"
+                app:lottie_autoPlay="true"
+                android:visibility="visible"
+                android:alpha="0.8" />
+
+            <!-- Speaking State (animated bars lottie) -->
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/speakingStateImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                app:lottie_fileName="lottie_speaking.json"
+                app:lottie_loop="true"
+                app:lottie_autoPlay="false"
+                android:visibility="gone"
+                android:alpha="0.0" />
+
+            <!-- Thinking State (bouncing dots lottie) -->
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/thinkingStateImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                app:lottie_fileName="lottie_thinking.json"
+                app:lottie_loop="true"
+                app:lottie_autoPlay="false"
+                android:visibility="gone"
+                android:alpha="0.0" />
+
+        </FrameLayout>
+
+        <!-- Right Section: Status + Settings -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="end|center_vertical">
+
+            <!-- WiFi Status Icon -->
+            <ImageView
+                android:id="@+id/wifiStatusIcon"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginLeft="16dp"
+                android:src="@drawable/ic_wifi_off"
+                android:contentDescription="WiFi Status"
+                android:scaleType="fitCenter"
+                android:layout_marginEnd="16dp" />
+
+        </LinearLayout>
+    <!--    <View
+            android:id="@+id/networkStatusDot"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:background="@drawable/status_dot_offline"
+            android:layout_marginEnd="12dp"/>-->
+
+        <ImageButton
+            android:id="@+id/personalizationButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/bg_topbar_icon"
+            android:contentDescription="Open personalization settings"
+            android:padding="4dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/settings_icon"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+
+
+    <!-- Scrollable Chat Area -->
+    <ScrollView
+        android:id="@+id/chatScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:paddingHorizontal="0dp"
+        android:paddingTop="0dp"
+        android:paddingBottom="12dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/topBar"
+        app:layout_constraintBottom_toTopOf="@id/voiceControls"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+
+    <LinearLayout
+            android:id="@+id/chatContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:orientation="vertical"
+        />
+
+    </ScrollView>
+
+    <FrameLayout
+        android:id="@+id/voiceControls"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:background="@drawable/mic_background"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <View
+            android:id="@+id/voicePulseOuter"
+            android:layout_width="108dp"
+            android:layout_height="108dp"
+            android:layout_gravity="center"
+            android:alpha="0"
+            android:background="@drawable/voice_recording_pulse" />
+
+        <View
+            android:id="@+id/voicePulseInner"
+            android:layout_width="102dp"
+            android:layout_height="102dp"
+            android:layout_gravity="center"
+            android:alpha="0"
+            android:background="@drawable/voice_recording_pulse" />
+
+        <ImageButton
+            android:id="@+id/voice_button"
+            android:layout_width="101dp"
+            android:layout_height="101dp"
+            android:layout_gravity="center"
+            android:contentDescription="Voice input"
+            android:background="@android:color/transparent"
+            android:elevation="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/mic_icon" />
+    </FrameLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

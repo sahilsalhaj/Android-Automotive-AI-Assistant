@@ -1,0 +1,16 @@
+# Copyright (c) 2021 LG Electronics Inc.
+# SPDX-License-Identifier: LicenseRef-LGE-Proprietary
+
+LOCAL_PATH := $(call my-dir)
+
+include $(CLEAR_VARS)
+
+LOCAL_SRC_FILES := $(call all-java-files-under, java)
+LOCAL_MODULE := com.alliance.car.kitchensink.vhal.vucs
+LOCAL_MODULE_TAGS := optional
+LOCAL_RESOURCE_DIR := $(LOCAL_PATH)/res
+# TODO not support LOCAL_JNI_SHARED_LIBRARIES.
+#LOCAL_JNI_SHARED_LIBRARIES := libvucstestjni
+#LOCAL_USE_EMBEDDED_NATIVE_LIBS := true
+
+include $(BUILD_ALLIANCE_CAR_KITCHEN_SINK_PLUGIN)

@@ -1,0 +1,19 @@
+// Copyright (c) 2021 LG Electronics Inc.
+// SPDX-License-Identifier: LicenseRef-LGE-Proprietary
+
+android_library {
+    name: "libaivhaltestplugin_vucs",
+    system_ext_specific: true,
+    srcs: ["java/**/*.java"],
+    resource_dirs: ["res"],
+    static_libs: [
+        "androidx.appcompat_appcompat",
+        "libaidlvhaltestplugin_base",
+    ],
+    platform_apis: true,
+    // TODO android_library not support jni_libs.
+    //jni_libs: [
+    //    "libvucstestjni",
+    //],
+    //use_embedded_native_libs: true,
+}
